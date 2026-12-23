@@ -66,6 +66,19 @@ Approval, audit, undo, ranked findings and spotting workflows that clash are all
 - **A decision becomes a check.** Agree what "qualified" means once, and records, stages and reports are tested against it from then on.
 - **Success is problems that stop coming back**, not records cleaned.
 
+**How it is done: run the CRM like a production data system.** Data teams stopped fixing tables by hand years ago. They define, test, trace, release and watch. Refinery brings that to the CRM:
+
+| Data engineering practice | In Refinery | Tasks |
+|---|---|---|
+| Models with one agreed meaning | Definitions with versions and owners | DEF |
+| Contracts between systems | Which system may write each field, and what a valid value is | ENG-001 |
+| Tests on every load | Every definition and contract checked after each sync | ENG-002 |
+| Lineage | Where a value came from, and what uses it | ENG-003 |
+| Try it on a copy first | A change set run against the mirror, showing what every number would become | ENG-004 |
+| Safe releases | Approval, small first batch, verify, undo | Built, then ENG-005 |
+
+**The swarm is how the work gets done at that scale, not the reason to buy.** Code finds and tests. Small groups of agents take the parts that need reading and judgement: drafting definitions, tracing causes, settling unclear matches, arguing against a proposal before a person sees it. Never use an agent where a rule gives the answer. The swarm has to earn its place in numbers: work finished per hour of a person's review, and cost per accepted change.
+
 Say it plainly in the product: "Marketing and sales count qualified leads differently. 412 records are in dispute. Who decides?" Never "unlock", "leverage" or "AI-powered".
 
 ### 1.5 Not in version 1
@@ -1028,6 +1041,20 @@ Step 3 of section 1.4. Finding duplicate fields is the easy half. This family fi
 | CON-005 | `packages/core/src/consolidation/tools/` | CON-001 | Two tools that write the same facts: what each adds that the other does not. It informs a decision to drop a tool; it does not make it |
 | CON-006 | `apps/web/features/consolidate/`, `apps/web/app/(app)/consolidate/` | CON-002, CON-004 | The register, approved in batches, and how far each field has come |
 | CON-007 | `packages/core/src/recurrence/` | DEF-006 | Step 5: of the problems fixed, how many came back within 30 and 90 days, by cause. The number Refinery is judged on |
+
+### ENG · Data engineering for the CRM
+
+**Who.** Lead.
+
+Read section 1.4. Treat the CRM as a production system: nothing changes untested, and every value can be traced.
+
+| ID | Owns | Needs | Build |
+|---|---|---|---|
+| ENG-001 | `packages/core/src/contracts/` | DEF-006 | A contract for a field: who may write it, valid values, how full it must be, how fresh. Drafted from the blueprint, agreed by a person. A breach names the writer when it is known |
+| ENG-002 | `apps/worker/src/jobs/tests.run/` | ENG-001, DEF-003 | Run every definition and contract after each sync, on changed records first. Pass, fail, or could not check, with history |
+| ENG-003 | `packages/core/src/lineage/` | ARX-002 | From any field: what writes it, what reads it, across connected systems. Unknown links are shown as unknown |
+| ENG-004 | `packages/core/src/dry-run/` | ENG-001 | Apply a change set to a copy of the mirror and compare: tests, metrics and definitions before and after. Writes nothing to a CRM |
+| ENG-005 | `packages/core/src/rollout/` | ENG-004 | Release a large batch in steps: a small sample, verify, then the rest. Stop by itself when failures or reverted values pass a limit |
 
 ### DET · Detectors
 
