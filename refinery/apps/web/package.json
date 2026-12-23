@@ -1,0 +1,28 @@
+{
+  "name": "@refinery/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25",
+    "@supabase/ssr": "^0.12",
+    "@supabase/supabase-js": "^2",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4",
+    "@refinery/contracts": "workspace:*",
+    "@refinery/db": "workspace:*",
+    "@refinery/core": "workspace:*",
+    "@refinery/agents": "workspace:*",
+    "@refinery/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

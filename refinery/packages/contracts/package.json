@@ -1,0 +1,12 @@
+{
+  "name": "@refinery/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "zod": "^4"
+  }
+}

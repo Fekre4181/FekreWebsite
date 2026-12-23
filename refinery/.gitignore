@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.data/
+*.gen.ts
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+test-results/
+playwright-report/
+
+# The site around this folder ignores package.json; this project needs it.
+!package.json
+test-results/
+*.tsbuildinfo

@@ -1,0 +1,14 @@
+{
+  "name": "@refinery/agents",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25",
+    "@refinery/contracts": "workspace:*",
+    "zod": "^4"
+  }
+}

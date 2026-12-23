@@ -1,0 +1,22 @@
+{
+  "name": "@refinery/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@refinery/contracts": "workspace:*",
+    "@fontsource-variable/instrument-sans": "^5",
+    "@fontsource-variable/source-serif-4": "^5",
+    "@fontsource/ibm-plex-mono": "^5"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "react": "^19",
+    "@types/react": "^19"
+  }
+}

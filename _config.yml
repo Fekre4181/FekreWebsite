@@ -79,6 +79,7 @@ gems:
 
 # Exclude these files from your production _site
 exclude:
+  - refinery
   - Gemfile
   - Gemfile.lock
   - LICENSE

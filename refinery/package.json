@@ -1,0 +1,46 @@
+{
+  "name": "refinery",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx tools/dev.ts",
+    "check": "node tools/check.mjs",
+    "registry": "node tools/registry.mjs",
+    "test:db": "tools/db-test.sh",
+    "test:plan": "node --test tools/tasks.test.mjs",
+    "build": "pnpm registry && pnpm --filter @refinery/web build",
+    "postinstall": "node tools/registry.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22",
+    "embedded-postgres": "17.12.0-beta.19",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vitest": "^4",
+    "@refinery/db": "workspace:*",
+    "@refinery/connectors": "workspace:*",
+    "@refinery/testkit": "workspace:*",
+    "@refinery/worker": "workspace:*",
+    "@axe-core/playwright": "^4"
+  },
+  "dependencies": {
+    "postgres": "^3.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "@embedded-postgres/linux-x64",
+      "@embedded-postgres/linux-arm64",
+      "@embedded-postgres/darwin-x64",
+      "@embedded-postgres/darwin-arm64",
+      "@embedded-postgres/windows-x64"
+    ]
+  }
+}

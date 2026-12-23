@@ -1,0 +1,11 @@
+{
+  "name": "@refinery/evals",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@refinery/agents": "workspace:*",
+    "@refinery/contracts": "workspace:*",
+    "@refinery/core": "workspace:*",
+    "zod": "^4"
+  }
+}

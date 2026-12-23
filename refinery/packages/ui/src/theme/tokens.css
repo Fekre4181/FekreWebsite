@@ -1,0 +1,13 @@
+/* BUILD.md 9.3. Colours are named by use; nothing else in the app may contain a colour value. */
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(#f7f6f2, #131210); --surface: light-dark(#ffffff, #1c1b19); --sunken: light-dark(#efede7, #0d0c0b);
+  --ink: light-dark(#1f1e1b, #efede7); --ink-2: light-dark(#5e5b54, #b0aca2); --ink-3: light-dark(#6b6860, #959187);
+  --line: light-dark(#e3e0d8, #2e2c29); --line-strong: light-dark(#8a867c, #7a766d);
+  --accent: light-dark(#1c6b5f, #6fc3b3); --on-accent: light-dark(#ffffff, #10201d); --accent-tint: light-dark(#e3efec, #1d312d);
+  --good: light-dark(#1d6b2f, #6cc87c); --warn: light-dark(#805300, #e8b04a); --critical: light-dark(#b3261e, #f2867e);
+  --series-1: light-dark(#257de0, #338ced);
+  --flow-1: light-dark(#cce3fd, #17365c); --flow-2: light-dark(#9cc7f8, #1d4f8c); --flow-3: light-dark(#5fa2ef, #2569b8); --flow-4: light-dark(#257de0, #338ced); --flow-5: light-dark(#0e3d7e, #8fc0fa);
+  --sans: "Instrument Sans Variable", system-ui, sans-serif; --serif: "Source Serif 4 Variable", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 28px rgb(0 0 0 / 0.12);
+}

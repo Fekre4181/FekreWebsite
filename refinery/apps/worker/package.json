@@ -1,0 +1,25 @@
+{
+  "name": "@refinery/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "tsx": "^4",
+    "zod": "^4",
+    "@refinery/contracts": "workspace:*",
+    "@refinery/db": "workspace:*",
+    "@refinery/core": "workspace:*",
+    "@refinery/connectors": "workspace:*",
+    "postgres": "^3.4",
+    "@refinery/agents": "workspace:*",
+    "@anthropic-ai/sdk": "^1.25"
+  },
+  "devDependencies": {
+    "@refinery/testkit": "workspace:*"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

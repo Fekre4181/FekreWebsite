@@ -1,0 +1,14 @@
+{
+  "name": "@refinery/connectors",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@refinery/contracts": "workspace:*",
+    "@refinery/db": "workspace:*",
+    "postgres": "^3.4"
+  }
+}

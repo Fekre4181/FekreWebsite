@@ -1,0 +1,14 @@
+{
+  "name": "@refinery/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@refinery/contracts": "workspace:*",
+    "libphonenumber-js": "^1.13",
+    "tldts": "^7"
+  }
+}
