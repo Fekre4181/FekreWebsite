@@ -20,7 +20,7 @@ This file is the plan that a build swarm works from. It is written for agents, a
 
 ### 1.1 The problem
 
-CRM data decays constantly. Reps mistype, imports duplicate, integrations overwrite, people change jobs. Today a RevOps team buys one tool to dedupe, another to standardise, a third to enrich and a fourth to alert, then writes and babysits the rules for all of them. The rules cover what someone predicted. The rest becomes a cleanup project every quarter.
+Most bad CRM data is made by the way the CRM is built. Sales and marketing mean different things by "qualified". Three tools write the phone number. Four fields hold the segment. Teams buy tools that clean the records, and the same problems are back next quarter.
 
 ### 1.2 The product in five sentences
 
@@ -47,15 +47,26 @@ CRM data decays constantly. Reps mistype, imports duplicate, integrations overwr
 | Standardising and bulk edit tools | Function chains over fields | Normalisers in code, chosen by a plan, shown as diffs |
 | Data quality dashboards (HubSpot's, built in) | Issue counts | Goals with a target, a trend and an owner |
 | Monitoring and alerts | Threshold alerts | Incidents that arrive with a cause and a proposed fix |
+| Metadata and architecture tools | Map fields and automations, flag clashes and unused fields | The same findings, tied to the definition behind them and the records they spoil |
 | Agents for CRM hygiene (newest group) | Fix records, with varying oversight | Approval enforced by the database, not by the agent |
 
 What vendors publish, read on 23 December 2026: Insycle lists from $100 a month billed annually at 100,000 records, with preview, audit trail and drift monitoring. Cloudingo lists from $2,500 a year for Salesforce, with undo for merges for up to 45 days. Clay lists from $185 a month, and enriches rather than cleans. Quill, one of the new agent products, says it offers approval modes, an audit log and undo.
 
-So approval, audit and undo are the entry ticket, not the difference. Refinery has to win on three things:
+Approval, audit, undo, ranked findings and spotting workflows that clash are all sold today. None of them is a reason to pick Refinery. The reason is the order of work, done the way a good operator runs an engagement, and proof that it held:
 
-- **Goals, not rules.** The unit is an outcome with a target. The swarm picks the work.
-- **Judgement with receipts.** Every proposal says what, why, how sure, and how risky, with the evidence one click away.
-- **A gate that agents cannot get around.** Section 6.4.
+| Step | Question it settles | Done when |
+|---|---|---|
+| 1. Definitions | What do we mean by a lead, a qualified lead, an active customer, pipeline? | One written meaning with an owner, and a rule that can be checked against records |
+| 2. Architecture | Where does each fact live, and which system may write it? | Every field that matters has one home and one owner |
+| 3. Consolidation | What do we have twice? | One field per fact. The rest is backfilled, repointed, hidden, then removed |
+| 4. Data | Which records still break the rules? | Fixes approved, written and verified |
+| 5. Hold | Did it stay fixed? | The same problem is not coming back |
+
+- **The order is enforced, not advised.** Refinery does not mass-clean a field while its meaning or owner is open. It says which decision is missing and who can make it. A person can override, and the override is recorded.
+- **A decision becomes a check.** Agree what "qualified" means once, and records, stages and reports are tested against it from then on.
+- **Success is problems that stop coming back**, not records cleaned.
+
+Say it plainly in the product: "Marketing and sales count qualified leads differently. 412 records are in dispute. Who decides?" Never "unlock", "leverage" or "AI-powered".
 
 ### 1.5 Not in version 1
 
@@ -986,6 +997,38 @@ Read section 8.7. The checks are easy; making the diagnosis true and useful is n
 | ARX-007 | `packages/agents/src/tools/list-causes/` | ARX-005 | "Why does this keep happening?" in chat gets causes before fixes |
 | ARX-008 | `e2e/causes.spec.ts` | ARX-006, ARX-007 | A write conflict is found, an owner is named, a step is ticked, the next read closes it |
 
+### DEF · Definitions
+
+**Who.** Lead.
+
+Step 1 of section 1.4. A definition is what a company agreed a word means. Refinery drafts from what the CRM does today and shows where teams disagree. Only a person with the authority can settle it.
+
+| ID | Owns | Needs | Build |
+|---|---|---|---|
+| DEF-001 | `packages/contracts/src/definitions.ts`, `packages/contracts/src/definitions.test.ts` | none | `Definition`: the word, its meaning in one sentence, a rule that code can check, examples that count and that don't, owner, version, date it starts. An old version stays readable |
+| DEF-002 | `supabase/migrations/20261228030000_definitions.sql`, `supabase/tests/definitions.test.sql` | DEF-001 | Definitions with draft, agreed and replaced. Agents draft; only an admin or the named owner agrees. Every change is in the audit log |
+| DEF-003 | `packages/core/src/definitions/check/` | DEF-001 | Test records against a definition: how many the CRM labels that way, how many meet the rule, and the ones in dispute both ways |
+| DEF-004 | `packages/core/src/definitions/conflicts/` | DEF-001 | One word used in two ways: by two workflows, two pipelines, or two connected systems, with the count each one gives |
+| DEF-005 | `packages/agents/src/definer/` | DEF-003, DEF-004 | Draft a definition from how the CRM behaves now, with the open question for its owner. Never states a guess as agreed |
+| DEF-006 | `packages/core/src/order/` | DEF-003, ARX-001 | Section 1.4 as one function: given a field, which earlier decision is still open, and who can make it. Goals and fixes ask it first |
+| DEF-007 | `apps/web/features/definitions/`, `apps/web/app/(app)/definitions/` | DEF-002, DEF-003 | The words, what each means, who owns it, and the records in dispute. Settling one takes one screen |
+
+### CON · Consolidation
+
+**Who.** Lead.
+
+Step 3 of section 1.4. Finding duplicate fields is the easy half. This family finishes the job. A person changes workflows and removes fields; Refinery writes records only through proposals.
+
+| ID | Owns | Needs | Build |
+|---|---|---|---|
+| CON-001 | `packages/core/src/consolidation/register/` | DEF-006 | One row for every field: keep, merge into, hide or remove, with the field that replaces it, the reason and who approved it |
+| CON-002 | `packages/core/src/consolidation/backfill/` | CON-001 | Proposals that fill the kept field from the retired one. Where both have values and differ, a person decides |
+| CON-003 | `packages/core/src/consolidation/depends/` | CON-001 | Everything that must be repointed first: automations, integrations, forms and reports. Lists what could not be read, and blocks removal while anything is unknown |
+| CON-004 | `packages/core/src/consolidation/soak/` | CON-003 | After hiding a field, watch 30 days for anything that still writes it. Safe to remove only when quiet, with a saved copy of its values |
+| CON-005 | `packages/core/src/consolidation/tools/` | CON-001 | Two tools that write the same facts: what each adds that the other does not. It informs a decision to drop a tool; it does not make it |
+| CON-006 | `apps/web/features/consolidate/`, `apps/web/app/(app)/consolidate/` | CON-002, CON-004 | The register, approved in batches, and how far each field has come |
+| CON-007 | `packages/core/src/recurrence/` | DEF-006 | Step 5: of the problems fixed, how many came back within 30 and 90 days, by cause. The number Refinery is judged on |
+
 ### DET · Detectors
 
 **Who.** Worker.
@@ -1529,10 +1572,10 @@ Each ends with something a person can use, and a pull request from `swarm/main` 
 | | Milestone | Main families | The owner can |
 |---|---|---|---|
 | M0 | Ground (done) | | Run it, approve a fix and undo it, on a simulated CRM |
-| M1 | See | ARC, ARX, CHS, DET, NRM, MET | Connect HubSpot read-only, see an honest health report, and see what is built wrong and what it may explain |
+| M1 | See | DEF, ARC, ARX, CHS, DET, NRM, MET | Connect HubSpot read-only, see an honest health report, and see what is built wrong and what it may explain |
 | M2 | Decide | MAT, FIX, RSK, RUN, AGT, EVL, BLK, API, SCR | Set a goal, watch a swarm, and approve or reject what it proposes. Nothing is written yet |
 | M3 | Act | JOB, SEC, E2E | Turn writes on for a sandbox CRM, apply, verify and undo |
-| M4 | Watch | MON, TL, CMS Slack, reports | Get an incident with a cause and a fix |
+| M4 | Consolidate and watch | CON, MON, TL, CMS Slack, reports | Get an incident with a cause and a fix |
 | M5 | Widen | CSF, CGO, OPS, DOC | Connect Salesforce, use Google, bring in a design partner |
 
 **Before any real customer CRM is written to:** M3 is met, all SEC tasks have landed, the matching and injection evals meet their floors on live models, and a person has run the rollback runbook in a sandbox.

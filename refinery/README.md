@@ -1,6 +1,6 @@
 # Refinery
 
-The copilot for RevOps and GTM ops. You set goals for your CRM in chat. Small swarms find what is wrong and propose fixes. People approve every change, and can undo what can be undone.
+The copilot for RevOps and GTM ops. It fixes a CRM in the order a good operator would: agree what the words mean, give each fact one home, remove duplicates, clean the records, then check that it stays fixed. People approve every change. Today the record cleaning works; the earlier steps are being built (see below).
 
 ## Run it
 
